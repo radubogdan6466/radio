@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radio Timișoara AM</title>
+  <style>
+    body {
+      background-color: #FFDEB4;
+      /* A warm peach color */
+      background-image: linear-gradient(135deg, #efec61 0%, #fb857a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      font-size: 50px;
+      margin-bottom: 40px;
+    }
+
+    button {
+      display: block;
+      background-color: #ff5c5c;
+      color: white;
+      border: 3px solid #800000;
+      border-radius: 15px;
+      font-size: 30px;
+      font-weight: bold;
+      padding: 20px 40px;
+      cursor: pointer;
+      margin-top: 20px;
+      /* spațiu între radio și buton */
+      box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      transition: transform 0.1s;
+    }
+
+
+    .radio-container {
+      display: flex;
+      flex-direction: column;
+      /* totul în coloană */
+      align-items: center;
+      /* centrare pe orizontală */
+    }
+
+    .radio {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 300px;
+      height: 200px;
+      background: #ff5c5c;
+      border-radius: 20px;
+      box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Difuzor */
+    .speaker {
+      width: 100px;
+      height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgb(38, 38, 73);
+      border-radius: 50%;
+      position: relative;
+      padding: 10px;
+    }
+
+    .line {
+      width: 130%;
+      height: 8px;
+      background: #ff5c5c;
+      margin: 4px 0;
+    }
+
+
+    /* Ecran */
+    .screen {
+      width: 100px;
+      height: 40px;
+      background: #c6fcf5;
+      border-radius: 5px;
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .slider {
+      width: 10px;
+      height: 20px;
+      background: #487a89;
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    /* Buton */
+    .knob {
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle, #a9c6db, #6b91b5);
+      border-radius: 50%;
+      box-shadow: inset 3px 3px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .right {
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #vu-meter {
+      width: 30px;
+      height: 150px;
+      background: #222;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    #vu-bar {
+      width: 100%;
+      height: 0%;
+      background: lime;
+      transition: height 0.05s linear;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="radio-container">
+    <div class="radio">
+      <div class="speaker">
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+        <div class="line"></div>
+      </div>
+      <div class="right">
+        <div class="screen">
+          <div class="slider"></div>
+        </div>
+        <div class="knob"></div>
+      </div>
+
+    </div>
+
+    <!-- Butonul sub radio -->
+    <button id="playPauseBtn">▶ PORNESTE</button>
+  </div>
+
+  <audio id="radio" src="http://89.238.227.6:8350/stream" muted></audio>
+
+  <script>
+    const audio = document.getElementById("radio");
+    const button = document.getElementById("playPauseBtn");
+
+
+    // La încărcarea paginii, audio-ul pornește automat (MUTED)
+    // window.addEventListener('load', function () {
+    //   audio.play().then(() => {
+    //     audio.muted = false; // Unmute after successful play
+    //     button.textContent = "⏸ OPRESTE";
+    //   }).catch(error => {
+    //     console.error("Autoplay failed:", error);
+    //     button.textContent = "▶ PORNESTE";
+    //   });
+    // });
+
+
+    button.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.muted = false;
+        audio.play();
+        button.textContent = "⏸ OPRESTE";
+      } else {
+        audio.pause();
+        button.textContent = "▶ PORNESTE";
+      }
+    });
+
+
+    // document.addEventListener("visibilitychange", function () {
+    //   if (document.hidden) {
+    //     audio.pause();
+    //     button.textContent = "▶ PORNESTE";
+    //   } else if (audio.paused && !audio.muted) {
+    //     audio.play();
+    //     button.textContent = "⏸ OPRESTE";
+    //   }
+    // });
+  </script>
+
+</body>
+
+</html>
